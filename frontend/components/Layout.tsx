@@ -3,6 +3,7 @@ import { Layout as AntLayout, Menu, Button, theme } from 'antd';
 import {
   DashboardOutlined,
   TeamOutlined,
+  ClockCircleOutlined,
   LogoutOutlined,
 } from '@ant-design/icons';
 import React from 'react';
@@ -12,6 +13,7 @@ const { Header, Sider, Content } = AntLayout;
 const menuItems = [
   { key: '/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
   { key: '/user/list', icon: <TeamOutlined />, label: '用户管理' },
+  { key: '/schedule/list', icon: <ClockCircleOutlined />, label: '定时任务' },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
