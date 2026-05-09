@@ -31,3 +31,7 @@ frontend/.turbo/
 
 # OS
 Thumbs.db
+
+# Webhook
+node_modules/
+.webhook-pids/
