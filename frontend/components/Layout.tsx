@@ -3,6 +3,8 @@ import { Layout as AntLayout, Menu, Button, theme } from 'antd';
 import {
   DashboardOutlined,
   TeamOutlined,
+  SafetyOutlined,
+  KeyOutlined,
   ClockCircleOutlined,
   LogoutOutlined,
 } from '@ant-design/icons';
@@ -13,6 +15,8 @@ const { Header, Sider, Content } = AntLayout;
 const menuItems = [
   { key: '/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
   { key: '/user/list', icon: <TeamOutlined />, label: '用户管理' },
+  { key: '/role/list', icon: <SafetyOutlined />, label: '角色管理' },
+  { key: '/permission/list', icon: <KeyOutlined />, label: '权限管理' },
   { key: '/schedule/list', icon: <ClockCircleOutlined />, label: '定时任务' },
 ];
 
