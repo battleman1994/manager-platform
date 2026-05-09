@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {
+      "id": "9365fdde",
+      "cron": "* * * * *",
+      "prompt": "Check for new GitHub issues in the webhook notification file at /Users/hellokitty/.claude/projects/-Users-hellokitty-claudecode-manager-platform/memory/webhook_issues.txt. If the file exists and has new entries (track which ones you've seen in /Users/hellokitty/.claude/projects/-Users-hellokitty-claudecode-manager-platform/memory/webhook_seen.txt), read each new issue and report it to the user with: issue number, title, URL, and who created it. Ask if they want you to work on it. After processing, move processed entries to the seen file.",
+      "createdAt": 1778299849471,
+      "lastFiredAt": 1778300118122,
+      "recurring": true,
+      "createdBySessionId": "20df13f5-205a-415a-adb5-d0e9158fe010",
+      "createdByPid": 82553,
+      "createdByProcStart": "Sat May  9 04:05:56 2026"
+    }
+  ]
+}
