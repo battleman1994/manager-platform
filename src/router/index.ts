@@ -40,6 +40,12 @@ const router = createRouter({
           component: () => import('@/views/system/permission/index.vue'),
           meta: { title: '权限管理', permission: 'system:permission:view' },
         },
+        {
+          path: 'system/task',
+          name: 'SystemTask',
+          component: () => import('@/views/system/task/index.vue'),
+          meta: { title: '定时任务', permission: 'system:task:view' },
+        },
       ],
     },
     {

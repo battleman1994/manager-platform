@@ -14,6 +14,7 @@ import {
   ArrowDown,
   Edit,
   SwitchButton,
+  Clock,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -32,6 +33,7 @@ const iconMap: Record<string, unknown> = {
   'i-ep-arrow-down': ArrowDown,
   'i-ep-edit': Edit,
   'i-ep-switch-button': SwitchButton,
+  'i-ep-clock': Clock,
 }
 
 // 完整菜单结构（含权限码）
@@ -65,6 +67,12 @@ const allMenus: MenuItem[] = [
         title: '权限管理',
         icon: 'i-ep-lock',
         permission: 'system:permission:view',
+      },
+      {
+        path: '/system/task',
+        title: '定时任务',
+        icon: 'i-ep-clock',
+        permission: 'system:task:view',
       },
     ],
   },

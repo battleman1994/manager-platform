@@ -34,6 +34,7 @@ export const useUserStore = defineStore('user', () => {
           'system:user:edit',
           'system:role:view',
           'system:permission:view',
+          'system:task:view',
         ] as PermissionCode[], 'editor')
       } else {
         permStore.setPermissions(['dashboard:view'] as PermissionCode[], 'viewer')

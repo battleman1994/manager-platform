@@ -26,6 +26,10 @@ let permissions: Permission[] = [
   { code: 'system:permission:create', label: '权限新增', module: 'system:permission', description: '创建新权限', sort: 41 },
   { code: 'system:permission:edit', label: '权限编辑', module: 'system:permission', description: '修改权限定义', sort: 42 },
   { code: 'system:permission:delete', label: '权限删除', module: 'system:permission', description: '删除权限定义', sort: 43 },
+  { code: 'system:task:view', label: '任务查看', module: 'system:task', description: '查看定时任务列表', sort: 50 },
+  { code: 'system:task:create', label: '任务新增', module: 'system:task', description: '创建新定时任务', sort: 51 },
+  { code: 'system:task:edit', label: '任务编辑', module: 'system:task', description: '修改定时任务', sort: 52 },
+  { code: 'system:task:delete', label: '任务删除', module: 'system:task', description: '删除定时任务', sort: 53 },
 ]
 
 // 所有可用模块
@@ -34,6 +38,7 @@ export const permissionModules = [
   { value: 'system:user', label: '用户管理' },
   { value: 'system:role', label: '角色管理' },
   { value: 'system:permission', label: '权限管理' },
+  { value: 'system:task', label: '定时任务' },
 ]
 
 export function getPermissions(): Promise<Permission[]> {
