@@ -68,13 +68,13 @@ const allMenus: MenuItem[] = [
         icon: 'i-ep-lock',
         permission: 'system:permission:view',
       },
-      {
-        path: '/system/task',
-        title: '定时任务',
-        icon: 'i-ep-clock',
-        permission: 'system:task:view',
-      },
     ],
+  },
+  {
+    path: '/system/task',
+    title: '定时任务',
+    icon: 'i-ep-clock',
+    permission: 'system:task:view',
   },
 ]
 
