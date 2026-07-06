@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
@@ -19,25 +20,12 @@ const rules = {
 
 async function handleLogin() {
   formRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      // Mock 登录：存储 token 并构造用户信息
-      localStorage.setItem('token', 'mock-token')
-      userStore.token = 'mock-token'
-
-      // Mock 用户信息（根据输入的用户名决定角色）
-      const mockUserInfo = {
-        id: 1,
-        username: form.username,
-        nickname: form.username === 'admin' ? '超级管理员' : form.username === 'editor' ? '编辑者' : '观察者',
-        avatar: '',
-        roles: form.username === 'admin' ? ['admin'] : form.username === 'editor' ? ['editor'] : ['viewer'],
-      }
-      userStore.userInfo = mockUserInfo
-
-      // 根据角色初始化权限
-      await userStore.initPermissions()
-
+    if (!valid) return
+    try {
+      await userStore.login(form.username, form.password)
       router.push('/dashboard')
+    } catch (e: any) {
+      ElMessage.error(e.message || '登录失败')
     }
   })
 }

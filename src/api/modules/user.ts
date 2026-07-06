@@ -11,12 +11,18 @@ export interface UserInfo {
   nickname: string
   avatar: string
   roles: string[]
+  permissions?: string[]
+}
+
+export interface LoginResult {
+  token: string
+  userInfo: UserInfo
 }
 
 export function login(params: LoginParams) {
-  return request.post<{ token: string }>('/auth/login', params)
+  return request.post<LoginResult>('/auth/login', params)
 }
 
 export function getUserInfo() {
-  return request.get<UserInfo>('/user/info')
+  return request.get<UserInfo>('/auth/info')
 }

@@ -12,33 +12,24 @@ export const useUserStore = defineStore('user', () => {
     const res = await loginApi({ username, password })
     token.value = res.token
     localStorage.setItem('token', res.token)
+    userInfo.value = res.userInfo
+    initPermissions()
   }
 
   async function fetchUserInfo() {
     userInfo.value = await getUserInfo()
+    initPermissions()
   }
 
-  // 退出登录后提前加载权限（开发阶段用 Mock 数据）
-  async function initPermissions() {
+  function initPermissions() {
     const permStore = usePermissionStore()
-    // TODO: 替换为后端 API：GET /user/permissions
-    // 当前 Mock 数据便于测试
-    if (userInfo.value) {
-      const { roles } = userInfo.value
-      if (roles.includes('admin')) {
-        permStore.setPermissions([], 'admin')
-      } else if (roles.includes('editor')) {
-        permStore.setPermissions([
-          'dashboard:view',
-          'system:user:view',
-          'system:user:edit',
-          'system:role:view',
-          'system:permission:view',
-          'system:task:view',
-        ] as PermissionCode[], 'editor')
-      } else {
-        permStore.setPermissions(['dashboard:view'] as PermissionCode[], 'viewer')
-      }
+    if (!userInfo.value) return
+    const { roles, permissions } = userInfo.value
+    const roleName = roles.length > 0 ? roles[0] : ''
+    if (roles.includes('admin')) {
+      permStore.setPermissions([], 'admin')
+    } else {
+      permStore.setPermissions((permissions || []) as PermissionCode[], roleName)
     }
   }
 
