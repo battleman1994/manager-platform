@@ -25,8 +25,9 @@ export const useUserStore = defineStore('user', () => {
     const permStore = usePermissionStore()
     if (!userInfo.value) return
     const { roles, permissions } = userInfo.value
-    const roleName = roles.length > 0 ? roles[0] : ''
-    if (roles.includes('admin')) {
+    const roleList = roles || []
+    const roleName = roleList.length > 0 ? roleList[0] : ''
+    if (roleList.includes('admin')) {
       permStore.setPermissions([], 'admin')
     } else {
       permStore.setPermissions((permissions || []) as PermissionCode[], roleName)

@@ -12,7 +12,6 @@ import {
 } from '@/api/modules/permission'
 import { Search, Plus } from '@element-plus/icons-vue'
 import type { FormInstance } from 'element-plus'
-import type { PermissionCode } from '@/types/permission'
 
 const { hasPermission } = usePermission()
 
@@ -41,6 +40,7 @@ const dialogTitle = ref('新增权限')
 const isEditing = ref(false)
 const formRef = ref<FormInstance>()
 const form = reactive({
+  id: 0,
   code: '' as string,
   label: '',
   module: '',
@@ -71,7 +71,7 @@ function handleEdit(perm: Permission) {
 function handleDelete(perm: Permission) {
   ElMessageBox.confirm(`确定删除权限「${perm.label}(${perm.code})」吗？`, '提示', { type: 'warning' })
     .then(async () => {
-      await deletePermissionApi(perm.code)
+      await deletePermissionApi(perm.id)
       await fetchPermissions()
       ElMessage.success('删除成功')
     })
@@ -82,12 +82,12 @@ async function handleSubmit() {
   formRef.value?.validate(async (valid) => {
     if (!valid) return
     if (isEditing.value) {
-      const { code, ...data } = form
-      await updatePermissionApi(code, data)
+      const { id, ...data } = form
+      await updatePermissionApi(form.id, data)
       ElMessage.success('修改成功')
     } else {
       await createPermissionApi({
-        code: form.code as PermissionCode,
+        code: form.code,
         label: form.label,
         module: form.module,
         description: form.description,

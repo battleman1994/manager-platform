@@ -92,6 +92,8 @@ router.beforeEach(async (to, _from, next) => {
         username: 'admin',
         nickname: '超级管理员',
         avatar: '',
+        email: '',
+        status: 1,
         roles: ['admin'],
       }
     }
